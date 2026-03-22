@@ -214,6 +214,86 @@ Hermes is orchestrated by **Microsoft’s AI Agent Framework**, meaning:
 
 Hermes becomes the **central troubleshooting intelligence** of the enterprise.
 
+### How Hermes Accesses Code  
+Hermes relies on a dual‑source grounding model: **KB RAG for conceptual knowledge** and **MCP for full code access**. This separation is intentional and foundational to the architecture.
+
+The KB RAG provides Hermes with:
+
+- summaries of modules and functions  
+- flow participation  
+- dependencies  
+- architectural context  
+- historical troubleshooting knowledge  
+
+However, Hermes does **not** retrieve raw code from the KB RAG.  
+Instead, Hermes retrieves full function bodies, file contents, and line‑level context directly from **MCP**.
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant Hermes as Hermes Agent
+    participant RAG as KB RAG
+    participant MCP as MCP
+    participant Code as Code Access (MCP Tool)
+    participant Model as LLM Model
+
+    alt User interacts with Hermes UI
+        User->>Hermes: User question
+
+        %% Step 1: Always retrieve hybrid RAG evidence
+        Hermes->>RAG: Query KB RAG (hybrid retrieval)
+        RAG-->>Hermes: Evidence pack (semantic + keyword + metadata)
+
+        %% Step 2: Hermes decides if code is needed
+        Hermes->>Hermes: Evaluate evidence pack
+        alt Code required
+            Hermes->>MCP: Request code from Code Access
+            MCP->>Code: Retrieve function body / file / AST
+            Code-->>MCP: Raw code
+            MCP-->>Hermes: Code content
+        end
+
+        %% Step 3: Final reasoning
+        Hermes->>Model: Provide question + evidence + optional code
+        Model-->>Hermes: Final reasoning output
+        Hermes-->>User: Final answer
+
+    else User interacts through VS Code (MCP)
+        User->>MCP: Coding question
+
+        MCP->>RAG: Query KB RAG (hybrid retrieval)
+        RAG-->>MCP: Evidence pack
+
+        MCP->>Code: Retrieve function body / file / AST
+        Code-->>MCP: Raw code
+
+        MCP-->>User: Evidence pack + Code
+    end
+```
+
+### Why this separation exists  
+- KB RAG is optimized for semantic retrieval and architectural understanding.  
+- MCP is optimized for precise, deterministic access to the codebase.  
+- Embedding raw code would degrade retrieval quality and pollute the knowledge index.  
+- MCP can evolve into a server‑side service capable of reading large files and performing AST‑level analysis.
+
+### How this works in practice  
+When Hermes investigates an issue:
+
+1. **KB RAG** provides the conceptual understanding:  
+   - what the function does  
+   - which flow it belongs to  
+   - which services it interacts with  
+   - known incidents or patterns  
+
+2. **MCP** provides the implementation details:  
+   - the full function body  
+   - surrounding file context  
+   - call graph information  
+   - code search results  
+
+Together, these two layers give Hermes the ability to reason about both **intent** and **implementation**, enabling deep troubleshooting and future automated remediation.
+
 ### Why This Matters  
 Hermes elevates the entire platform from a collection of tools to an intelligent, coordinated system. By orchestrating workflows across MCP, KB RAG, Incident RAG, GitHub, and Jira, it removes the friction that typically slows down troubleshooting and decision‑making. Instead of relying on manual steps, tribal knowledge, or ad‑hoc processes, Hermes provides a consistent, repeatable, and scalable way to investigate issues and guide stakeholders.
 
