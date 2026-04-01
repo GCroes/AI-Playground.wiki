@@ -1,5 +1,4 @@
-# KB RAG — Ingestion Detailed Design  
-### From raw content to a metadata‑rich knowledge index
+## From raw content to a metadata‑rich knowledge index
 
 This document describes the **ingestion pipeline** of the KB RAG in detail, using a **top‑down design**:
 
