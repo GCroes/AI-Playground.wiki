@@ -178,7 +178,7 @@ The evidence pack is the final output of the KB RAG retrieval pipeline. Any natu
 ```mermaid
 flowchart TD
     EP[Evidence Pack] --> Q[query]
-    EP --> TR[top_results &#91 &#92]
+    EP --> TR[top_results&#91&#93]
     EP --> CS[context_summary]
     EP --> FA[filters_applied]
 
