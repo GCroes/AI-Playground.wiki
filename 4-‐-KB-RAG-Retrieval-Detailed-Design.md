@@ -4,8 +4,7 @@ Below is a **top‑down retrieval design** in one Markdown block, ready to paste
 
 ---
 
-# KB RAG — Retrieval Detailed Design  
-### From query to evidence pack
+## From query to evidence pack
 
 ```mermaid
 flowchart LR
