@@ -571,5 +571,3 @@ This ingestion design:
 - provides **activity and sequence diagrams** for each stage  
 - specifies **data structures and algorithms** that are implementation‑ready  
 
-You can now plug this directly into your overall KB RAG architecture and follow with the **Retrieval** and **API** detailed designs in the same style.
-```
