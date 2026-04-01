@@ -32,7 +32,7 @@ This diagram shows the full request/response flow from client → KB RAG → ind
 
 ```mermaid
 flowchart LR
-    Client[Client (Hermes Agent or MCP)] --> API[KB RAG API]
+    Client[Client &#40Agents or MCP&#41] --> API[KB RAG API]
 
     API --> Hybrid[Hybrid Retrieval Engine]
     Hybrid --> Semantic[Semantic Vector Index]
