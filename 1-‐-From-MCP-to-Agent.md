@@ -311,3 +311,4 @@ This led to the realization:
 
 The intelligence belongs in **RAG** and **Hermes**, not MCP.
 
+---
