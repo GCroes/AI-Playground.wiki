@@ -27,7 +27,7 @@ flowchart TD
         Arch[Architecture Notes]
         Flows[Functional Flows]
         SME[SME Explanations]
-        MCP[MCP-Generated Summaries]
+        MCPGen[MCP-Generated Summaries]
     end
 
     Sources --> Ingest[Ingestion Pipeline]
@@ -38,9 +38,9 @@ flowchart TD
 
     EmbedIndex --> API[KB RAG API<br/>• /query • /ingest • /reindex]
 
-    API --> Hermes[Hermes AI Agent]
-
-    Hermes --> Users[Developers / Product Owners / AI Systems]
+    API --> DevPO[Developers / Product Owners / Stakeholders]
+    API --> MCP[MCP Server]
+    API --> Agents[AI Systems / Agents (Hermes)]
 ```
 
 The KB RAG is intentionally simple, stable, and service‑oriented — a clean boundary between knowledge ingestion and knowledge retrieval.
