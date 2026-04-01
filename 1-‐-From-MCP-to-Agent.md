@@ -1,5 +1,4 @@
 # **Modern KB Architecture for Enterprise: MCP → RAG → Hermes**  
-*A narrative evolution of ABS’s AI platform and its modern adaptation*
 
 ---
 
@@ -11,7 +10,7 @@ ABS is no exception. With a codebase exceeding 1.5 million lines and limited doc
 
 To begin addressing this challenge, MCP is introduced as the first step toward grounded understanding. MCP provides a structured way to expose workspace‑level knowledge and internal tools, giving developers a more accessible entry point into the system’s complexity.
 
-But as the platform and its needs evolved, it became clear that MCP alone was not enough. The enterprise required:
+But MCP alone us not enough. The enterprise requires:
 
 - A shared, authoritative knowledge base  
 - Historical intelligence for troubleshooting  
@@ -70,7 +69,7 @@ flowchart TD
     subgraph Hermes[Hermes Agent<br/>#40;AI Framework#41;]
     end
 
-    subgraph Services[Backend AI Services]
+    subgraph Services[Services]
         KB[KB RAG Service<br/>&#40Hybrid Search&#41]
         IncRAG[Incident RAG<br/>&#40Cases / Fingerprints&#41]
         Jira[Jira]
@@ -312,28 +311,3 @@ This led to the realization:
 
 The intelligence belongs in **RAG** and **Hermes**, not MCP.
 
----
-
-# **Appendix: Elevator‑Pitch Summary**
-
-ABS has evolved into a modern, modular AI platform built for enterprise scale.  
-MCP is a thin adapter.  
-RAG is the shared grounding layer.  
-Incident RAG provides historical intelligence.  
-Hermes orchestrates workflows and troubleshooting.  
-Developers and POs interact through consistent, grounded interfaces.  
-The architecture is model‑agnostic and future‑proof.  
-This is the modern enterprise AI stack:  
-**MCP → RAG → Hermes**, working together as one intelligent system.
-
----
-
-Gerald, this is now a **fully aligned, polished, and consistent architecture document**.
-
-If you want, I can now:
-
-- regenerate the **Hermes Architecture & Design** document  
-- update the **ecosystem diagram**  
-- or produce a **leadership‑friendly summary deck**
-
-Just tell me where you want to go next.
