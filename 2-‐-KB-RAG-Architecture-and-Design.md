@@ -1,10 +1,10 @@
-## The Enterprise Knowledge Layer
+# The Enterprise Knowledge Layer
 
 The KB RAG is the first major service in the AI architecture. Its purpose is to create a **shared, enterprise‑grade knowledge layer** that helps developers, product owners, and AI agents understand ABS more deeply and consistently. It addresses a core challenge: knowledge about ABS is scattered, incomplete, and often locked in code or tribal memory. The KB RAG turns that knowledge into a structured, queryable capability.
 
 ---
 
-## 1. Purpose of the KB RAG
+# 1. Purpose of the KB RAG
 
 The KB RAG exists to:
 
@@ -18,7 +18,7 @@ It is the **first real knowledge capability** the enterprise will have.
 
 ---
 
-## 2. High‑Level Architecture
+# 2. High‑Level Architecture
 
 
 
@@ -59,7 +59,7 @@ The KB RAG is intentionally simple, stable, and service‑oriented — a clean b
 
 ---
 
-## 3. KB RAG Index Architecture
+# 3. KB RAG Index Architecture
 
 The KB RAG Index Architecture describes how content flows from ingestion into the hybrid retrieval engine. It shows how documents are chunked, enriched with metadata, embedded, indexed, and ultimately made available for hybrid search.
 
@@ -67,7 +67,7 @@ This diagram is the “engine room” of KB RAG — it explains how the system i
 
 ---
 
-### 3.1. **KB RAG Index Architecture Diagram**
+## 3.1. **KB RAG Index Architecture Diagram**
 
 ```mermaid
 flowchart LR
@@ -94,7 +94,7 @@ flowchart LR
 
 ---
 
-### 3.2. **Description**
+## 3.2. **Description**
 
 #### 3.2.1. **Ingestion Pipeline**
 The ingestion pipeline transforms raw documentation into structured, searchable knowledge.
@@ -119,7 +119,7 @@ The ingestion pipeline transforms raw documentation into structured, searchable 
 
 ---
 
-#### 3.2.2. **Index Layer**
+### 3.2.2. **Index Layer**
 KB RAG maintains three parallel index structures:
 
 - **Semantic Vector Index**  
@@ -135,7 +135,7 @@ These indexes are independent but synchronized during ingestion.
 
 ---
 
-#### 3.2.3. **Hybrid Retrieval Engine**
+### 3.2.3. **Hybrid Retrieval Engine**
 At query time, KB RAG performs:
 
 - semantic search  
@@ -147,7 +147,7 @@ The hybrid engine merges results using weighted scoring to balance precision and
 
 ---
 
-#### 3.2.4. **Evidence Pack Builder**
+### 3.2.4. **Evidence Pack Builder**
 The final stage constructs a structured evidence pack containing:
 
 - top results  
@@ -161,18 +161,18 @@ This evidence pack is consumed by Hermes Agent for reasoning and troubleshooting
 
 ---
 
-## 4. Ingestion Pipeline
+# 4. Ingestion Pipeline
 
 The ingestion pipeline transforms raw knowledge into structured, retrievable content.
 
-### 4.1. **Sources**
+## 4.1. **Sources**
 - Confluence documentation  
 - Architecture descriptions  
 - Functional flow diagrams and narratives  
 - SME‑provided explanations  
 - MCP‑generated file summaries and metadata  
 
-### 4.2. **Processing Steps**
+## 4.2. **Processing Steps**
 - Normalize formatting  
 - Extract hierarchy and structure  
 - Identify flows, components, and domains  
@@ -184,11 +184,11 @@ The pipeline can run manually, on schedule, or on change events in the future.
 
 ---
 
-## 5. Metadata Generation via MCP
+# 5. Metadata Generation via MCP
 
 MCP plays a critical role in the KB RAG design. Since MCP has direct access to the ABS codebase and internal tools, it can analyze each file and produce structured metadata that enriches the knowledge index.
 
-### 5.1. **What MCP Generates**
+## 5.1. **What MCP Generates**
 - file path and module  
 - component classification (UI, backend, workflow, integration)  
 - high‑level summary of the file  
@@ -199,9 +199,9 @@ MCP plays a critical role in the KB RAG design. Since MCP has direct access to t
 
 This metadata is passed into the KB RAG ingestion pipeline, ensuring that the knowledge index remains accurate, contextual, and aligned with the actual system.
 
-### 5.2. Code Ingestion Model  
+## 5.2. Code Ingestion Model  
 
-#### 5.2.1. Why raw code is not ingested into the KB RAG
+### 5.2.1. Why raw code is not ingested into the KB RAG
 
 A critical design decision in the KB RAG architecture is that **raw source code is not ingested, embedded, or indexed**. Instead, the KB RAG ingests **MCP‑generated metadata** derived from the codebase.
 
@@ -220,7 +220,7 @@ Only **structured metadata extracted by MCP**, including:
 
 This metadata provides the architectural and functional context needed for understanding ABS without embedding the code itself.
 
-#### 5.2.3. What is not ingested  
+### 5.2.3. What is not ingested  
 The KB RAG does **not** ingest:
 
 - raw source code  
@@ -230,7 +230,7 @@ The KB RAG does **not** ingest:
 
 These remain accessible through MCP, not through the KB RAG.
 
-#### 5.2.4. Why this matters  
+### 5.2.4. Why this matters  
 This separation ensures:
 
 - high‑quality semantic retrieval  
@@ -242,7 +242,7 @@ It also aligns with the future architecture: **Hermes retrieves conceptual knowl
 
 ---
 
-## 6. Metadata Schema
+# 6. Metadata Schema
 
 The KB RAG uses a metadata‑rich indexing strategy. Initial schema:
 
@@ -261,7 +261,7 @@ Metadata enables precise filtering, contextual retrieval, and future Hermes work
 
 ---
 
-## 7. Index Strategy
+# 7. Index Strategy
 
 The KB RAG maintains a single index:
 
@@ -283,7 +283,7 @@ This ensures stable, predictable, high‑quality answers.
 
 ---
 
-## 8. Retrieval Patterns
+# 8. Retrieval Patterns
 
 The KB RAG supports multiple retrieval modes:
 
@@ -301,17 +301,17 @@ Hermes will orchestrate multi‑step retrieval workflows.
 
 ---
 
-## 9. API Design (Initial)
+# 9. API Design (Initial)
 
-### **`POST /query`**
+## **`POST /query`**
 - input: natural language question  
 - output: retrieved chunks + metadata + citations  
 
-### **`POST /ingest`**
+## **`POST /ingest`**
 - input: document or text  
 - output: ingestion status  
 
-### **`POST /reindex`**
+## **`POST /reindex`**
 - input: optional filters  
 - output: reindex status  
 
@@ -319,20 +319,7 @@ The API is intentionally minimal and stable.
 
 ---
 
-Absolutely, Gerald — here is the **full Technology Stack section**, including the **SQL Server–based RAG architecture diagram** you asked for. I’ve written it so it fits seamlessly into your KB RAG Architecture document, with the same tone, structure, and clarity we’ve been building throughout.
-
-This section gives you:
-
-- A complete technology stack overview  
-- Clear recommendations for databases, vector stores, embedding models, and LLMs  
-- A diagram showing how SQL Server fits into the RAG pipeline  
-- A narrative that aligns with your .NET‑first enterprise environment  
-
-Let’s drop it in.
-
----
-
-## 10. Technology Stack for KB RAG and Hermes
+# 10. Technology Stack for KB RAG and Hermes
 
 This section defines the recommended databases, vector stores, embedding models, and LLM models used across KB RAG and Hermes. The goal is to ensure consistency, performance, and future‑proofing across the entire reasoning and retrieval ecosystem.
 
@@ -346,11 +333,11 @@ The stack is optimized for:
 
 ---
 
-### 10.1. Databases & Storage Technologies
+## 10.1. Databases & Storage Technologies
 
 Your system already uses **SQL Server** for transactional workloads. With SQL Server 2025+, you now gain **native vector search**, which makes it a first‑class option for enterprise RAG.
 
-#### 10.1.1. **1.1 SQL Server 2025+ (Primary Vector Store)**  
+### 10.1.1. **1.1 SQL Server 2025+ (Primary Vector Store)**  
 SQL Server now supports:
 
 - `VECTOR` data type  
@@ -362,7 +349,7 @@ SQL Server now supports:
 
 This allows KB RAG to run entirely inside your existing infrastructure, with no new operational burden.
 
-#### 10.1.2. **Use SQL Server for:**
+### 10.1.2. **Use SQL Server for:**
 
 - Chunk storage  
 - Metadata storage  
@@ -371,7 +358,7 @@ This allows KB RAG to run entirely inside your existing infrastructure, with no 
 - Index versioning  
 - Evidence pack generation  
 
-#### 10.1.3. **Why SQL Server is ideal for your architecture**
+### 10.1.3. **Why SQL Server is ideal for your architecture**
 
 - You already operate it at scale  
 - It integrates natively with .NET  
@@ -381,7 +368,7 @@ This allows KB RAG to run entirely inside your existing infrastructure, with no 
 
 ---
 
-### 10.2. Vector Database Alternatives (Optional)
+## 10.2. Vector Database Alternatives (Optional)
 
 If you ever need **distributed**, **GPU‑accelerated**, or **cloud‑native** vector search, these are the recommended alternatives:
 
@@ -396,7 +383,7 @@ For now, **SQL Server is more than sufficient** for your scale and architecture.
 
 ---
 
-### 10.3. Embedding Models (Chunks + Queries)
+## 10.3. Embedding Models (Chunks + Queries)
 
 KB RAG requires **two embedding operations**:
 
@@ -405,7 +392,7 @@ KB RAG requires **two embedding operations**:
 
 Both must use the **same embedding model** to ensure vector space compatibility.
 
-### 10.3.1. **Recommended Embedding Models**
+## 10.3.1. **Recommended Embedding Models**
 
 | Model | Strengths | Notes |
 |-------|-----------|-------|
@@ -421,7 +408,7 @@ These models integrate cleanly with:
 
 ---
 
-### 10.4. LLM Models for Hermes (Reasoning & Augmentation)
+## 10.4. LLM Models for Hermes (Reasoning & Augmentation)
 
 Hermes requires a **reasoning‑optimized model**, not an embedding model.
 
@@ -447,7 +434,7 @@ Retrieval is handled by KB RAG + MCP, not the LLM.
 
 ---
 
-### 10.5. SQL Server–Based RAG Architecture Diagram
+## 10.5. SQL Server–Based RAG Architecture Diagram
 
 This diagram shows how SQL Server fits into the KB RAG ingestion and retrieval pipeline.
 
@@ -481,7 +468,7 @@ flowchart LR
 
 ---
 
-### 10.6. Summary of Stack
+## 10.6. Summary of Stack
 
 ### **Databases**
 - SQL Server 2025+ (primary vector + metadata store)
@@ -502,7 +489,7 @@ flowchart LR
 
 ---
 
-## 11. Role in the Architecture
+# 11. Role in the Architecture
 
 The KB RAG is the foundation of the enterprise AI architecture. It provides:
 
@@ -513,7 +500,7 @@ The KB RAG is the foundation of the enterprise AI architecture. It provides:
 
 Incident RAG will be introduced later through Hermes, but the KB RAG is the backbone of understanding.
 
-## 12. KB RAG Error Handling Flow
+# 12. KB RAG Error Handling Flow
 
 The KB RAG Error Handling Flow defines how the system behaves under failure conditions. It ensures predictable, safe, and transparent behavior for clients such as Hermes Agent and MCP.
 
@@ -521,7 +508,7 @@ This section describes how KB RAG validates requests, handles partial failures, 
 
 ---
 
-### 12.1. **KB RAG Error Handling Flow Diagram**
+## 12.1. **KB RAG Error Handling Flow Diagram**
 
 ```mermaid
 flowchart TD
@@ -557,9 +544,9 @@ flowchart TD
 
 ---
 
-### 12.2. **Description**
+## 12.2. **Description**
 
-#### 12.2.1. **Request Validation**
+### 12.2.1. **Request Validation**
 KB RAG validates:
 
 - query presence  
@@ -574,7 +561,7 @@ Failures return:
 
 ---
 
-#### 12.2.2. **Retrieval Execution**
+### 12.2.2. **Retrieval Execution**
 KB RAG attempts:
 
 - semantic search  
@@ -585,7 +572,7 @@ These operations run independently.
 
 ---
 
-#### 12.2.3. **Partial Failure Handling**
+### 12.2.3. **Partial Failure Handling**
 If one retrieval path fails:
 
 - **Semantic index failure → fallback to keyword‑only**  
@@ -595,7 +582,7 @@ This ensures the system remains usable even under partial degradation.
 
 ---
 
-#### 12.2.4. **Full Failure Handling**
+### 12.2.4. **Full Failure Handling**
 If both indexes fail or the system is unavailable:
 
 - **503 Index Not Ready**  
@@ -610,7 +597,7 @@ If both indexes fail or the system is unavailable:
 
 ---
 
-#### 12.2.5. **Merge & Score Fusion**
+### 12.2.5. **Merge & Score Fusion**
 If retrieval succeeds:
 
 - semantic and keyword results are merged  
@@ -623,7 +610,7 @@ If no results remain after filtering:
 
 ---
 
-#### 12.2.6. *Evidence Pack Construction**
+### 12.2.6. *Evidence Pack Construction**
 If retrieval succeeds, KB RAG builds the evidence pack:
 
 - top results  
