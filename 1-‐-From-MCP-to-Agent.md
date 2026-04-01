@@ -71,7 +71,7 @@ flowchart TD
     end
 
     subgraph Services[Backend AI Services]
-        KB[KB RAG Service<br/>#40Hybrid Search#41]
+        KB[KB RAG Service<br/>&#40Hybrid Search&#41]
         IncRAG[Incident RAG<br/>&#40Cases / Fingerprints&#41]
         Jira[Jira]
         GH[GitHub<br/>&#40CI / Tests&#41]
