@@ -91,10 +91,10 @@ flowchart TD
     Hermes --> GH
 
     IncRAG --> Hermes
-    MCP --> KB
+    KB --> MCP
     
     MCP --> Local
-    VS --> MCP
+    MCP --> VS
 ```
 
 ---
