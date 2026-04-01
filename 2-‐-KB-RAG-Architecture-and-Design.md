@@ -1,4 +1,4 @@
-### The Enterprise Knowledge Layer
+## The Enterprise Knowledge Layer
 
 The KB RAG is the first major service in the AI architecture. Its purpose is to create a **shared, enterprise‑grade knowledge layer** that helps developers, product owners, and AI agents understand ABS more deeply and consistently. It addresses a core challenge: knowledge about ABS is scattered, incomplete, and often locked in code or tribal memory. The KB RAG turns that knowledge into a structured, queryable capability.
 
