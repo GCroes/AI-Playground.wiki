@@ -93,11 +93,8 @@ flowchart TD
     KB --> MCP
     IncRAG --> Hermes
     
-    
-    subgraph Local[User Interfaces]
-       MCP --> VS
-       MCP --> Local
-    end
+    MCP --> VS
+    MCP --> Local
 ```
 
 ---
