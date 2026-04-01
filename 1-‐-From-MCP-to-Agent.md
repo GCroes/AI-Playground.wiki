@@ -67,17 +67,17 @@ flowchart TD
         DevUI[Developer UI / Portal]
     end
 
-    subgraph Hermes[Hermes Agent<br/>&#40;AI Framework&#41;]
+    subgraph Hermes[Hermes Agent<br/>#40;AI Framework#41;]
     end
 
     subgraph Services[Backend AI Services]
-        KB[KB RAG Service<br/>Hybrid Search]
-        IncRAG[Incident RAG<br/>Cases / Fingerprints]
+        KB[KB RAG Service<br/>#40Hybrid Search#41]
+        IncRAG[Incident RAG<br/>#40Cases / Fingerprints#41]
         Jira[Jira]
-        GH[GitHub<br/>CI / Tests]
+        GH[GitHub<br/>#40CI / Tests]
     end
 
-    subgraph MCP[MCP Server<br/>Thin Adapter]
+    subgraph MCP[MCP Server<br/>#40Thin Adapter#41]
         VS[VS / VS Code]
         Local[Local Folder / Context]
     end
