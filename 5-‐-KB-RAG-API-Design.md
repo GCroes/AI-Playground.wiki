@@ -4,7 +4,7 @@ The API is designed to be deterministic, low‑latency, and safe for enterprise 
 
 ---
 
-# ## 1. Overview
+# 1. Overview
 
 The KB RAG API enables clients to:
 
@@ -22,9 +22,11 @@ Consumers include:
 
 The API is **not** exposed externally and requires internal service authentication.
 
+This API design covers only the Retrieval and Augmentation (RA) capabilities of KB RAG. Generation (G) is intentionally delegated to consuming systems such as Hermes, MCP, or UI layers, ensuring that KB RAG remains deterministic, explainable, and model‑agnostic.
+
 ---
 
-# ## 2. API Architecture Diagram
+# 2. API Architecture Diagram
 
 This diagram shows the full request/response flow from client → KB RAG → index → response.
 
@@ -45,6 +47,7 @@ flowchart LR
     Evidence --> API
     API --> Client
 ```
+MCP appears as a client of the KB RAG API because it forwards developer queries from VS Code, but it does not perform retrieval logic itself. All hybrid search, ranking, and evidence pack construction occur inside KB RAG
 
 **Key points:**
 
@@ -52,9 +55,11 @@ flowchart LR
 - Hybrid retrieval merges semantic + keyword + metadata filtering.
 - The Evidence Pack Builder produces the structured output Hermes consumes.
 
+In the current implementation, both the semantic vector index and keyword index are backed by SQL Server 2025+, using its VECTOR data type and full‑text/BM25‑style indexing. These correspond to the index structures described in the main KB RAG Architecture document.
+
 ---
 
-# ## 3. Authentication & Authorization
+# 3. Authentication & Authorization
 
 KB RAG uses **internal service‑to‑service authentication**:
 
@@ -72,25 +77,25 @@ Authorization is coarse‑grained:
 
 ---
 
-# ## 4. Endpoints
+# 4. Endpoints
 
-### ### **POST /v1/query**
+### **POST /v1/query**
 Primary hybrid retrieval endpoint.
 
-### ### **POST /v1/batch-query**
+### **POST /v1/batch-query**
 Optional. Executes multiple queries in a single request.
 
-### ### **GET /v1/health**
+### **GET /v1/health**
 Health and readiness probe.
 
-### ### **GET /v1/version**
+### **GET /v1/version**
 Returns API version, index version, and embedding model version.
 
 ---
 
-# ## 5. Request Schema
+# 5. Request Schema
 
-### ### **POST /v1/query**
+### **POST /v1/query**
 
 ```json
 {
@@ -127,9 +132,9 @@ Returns API version, index version, and embedding model version.
 
 ---
 
-# ## 6. Response Schema
+# 6. Response Schema
 
-### ### **POST /v1/query Response**
+### **POST /v1/query Response**
 
 ```json
 {
@@ -162,11 +167,13 @@ Returns API version, index version, and embedding model version.
 
 ---
 
-# ## 7. Evidence Pack Format
+# 7. Evidence Pack Format
 
 Hermes Agent consumes an **evidence pack**, which is a structured representation of the retrieval results.
 
-### ### Evidence Pack Schema Diagram
+The evidence pack is the final output of the KB RAG retrieval pipeline. Any natural‑language generation, reasoning, or summarization based on this evidence is performed by the consuming system (e.g., Hermes, MCP, or UI layers), not by KB RAG.
+
+### Evidence Pack Schema Diagram
 
 ```mermaid
 flowchart TD
@@ -187,7 +194,7 @@ flowchart TD
     Meta --> Summary[summary]
 ```
 
-### ### Evidence Pack Example
+### Evidence Pack Example
 
 ```json
 {
@@ -219,29 +226,29 @@ Hermes Agent uses this pack to:
 
 ---
 
-# ## 8. Error Model
+# 8. Error Model
 
-### ### **400 — Invalid Request**
+### **400 — Invalid Request**
 - Missing query  
 - Invalid filter structure  
 - Unsupported include fields  
 
-### ### **422 — Invalid Filters**
+### **422 — Invalid Filters**
 - Unknown service/domain/flow  
 - Filter combination not allowed  
 
-### ### **500 — Retrieval Failure**
+### **500 — Retrieval Failure**
 - Index unavailable  
 - Embedding model failure  
 - Internal exception  
 
-### ### **503 — Index Not Ready**
+### **503 — Index Not Ready**
 - Index rebuilding  
 - Embedding model loading  
 
 ---
 
-# ## 9. Versioning
+# 9. Versioning
 
 KB RAG uses **URL‑based versioning**:
 
@@ -266,9 +273,9 @@ The `/v1/version` endpoint exposes:
 
 ---
 
-# ## 10. Examples
+# 10. Request Examples
 
-### ### **Simple Query**
+### **Simple Query**
 
 ```json
 {
@@ -276,7 +283,7 @@ The `/v1/version` endpoint exposes:
 }
 ```
 
-### ### **Filtered Query**
+### **Filtered Query**
 
 ```json
 {
@@ -287,7 +294,7 @@ The `/v1/version` endpoint exposes:
 }
 ```
 
-### ### **Debug Mode**
+### **Debug Mode**
 
 ```json
 {
@@ -298,7 +305,7 @@ The `/v1/version` endpoint exposes:
 
 ---
 
-# ## 11. Summary
+# 11. Summary
 
 The KB RAG API provides:
 
@@ -311,11 +318,3 @@ The KB RAG API provides:
 This API is the backbone of knowledge retrieval across the entire troubleshooting and reasoning ecosystem.
 
 ---
-
-If you want, I can now generate:
-
-- **The KB RAG → Hermes Integration Diagram**  
-- **The KB RAG Index Architecture Diagram**  
-- **The KB RAG Error Handling Flow**  
-
-Just tell me which one you want next.
