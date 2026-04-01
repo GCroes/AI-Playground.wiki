@@ -80,7 +80,7 @@ flowchart TD
     MCP[MCP Server<br/>&#40Thin Adapter&#41]
 
     VS[VS / VS Code]
-    Local[Local Folder / Content]
+    Local[Local or Server Folder / Content]
     
     UI --> Hermes
     DevUI --> Hermes
