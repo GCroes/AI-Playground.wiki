@@ -67,7 +67,7 @@ flowchart TD
         DevUI[Developer UI / Portal]
     end
 
-    subgraph Hermes[Hermes Agent<br/>("AI Framework")]
+    subgraph Hermes[Hermes Agent<br/>&#40;AI Framework&#41;]
     end
 
     subgraph Services[Backend AI Services]
