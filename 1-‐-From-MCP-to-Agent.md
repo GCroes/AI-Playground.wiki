@@ -90,11 +90,11 @@ flowchart TD
     Hermes --> Jira
     Hermes --> GH
 
-    MCP --> KB
     IncRAG --> Hermes
+    MCP --> KB
     
-    VS --> MCP
     MCP --> Local
+    VS --> MCP
 ```
 
 ---
