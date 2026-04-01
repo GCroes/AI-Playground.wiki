@@ -1,16 +1,3 @@
-Absolutely, Gerald — here is the **complete KB RAG API Design section**, now including the two diagrams you requested:
-
-- **API Diagram** (client → KB RAG → index → response)  
-- **Evidence Pack Schema Diagram**
-
-Both are written in clean Mermaid format and integrate seamlessly with the API Design section you already approved.
-
-I’m giving you the **full, final API Design**, with the diagrams placed in the correct sections.
-
----
-
-# # KB RAG — API Design
-
 The KB RAG API provides a stable, service‑to‑service interface for hybrid retrieval across semantic vectors, keyword indexes, and metadata filters. It is consumed by MCP, Hermes Agent, and internal services that require structured knowledge retrieval.
 
 The API is designed to be deterministic, low‑latency, and safe for enterprise environments. It exposes a small, stable surface area while allowing future expansion (e.g., rerankers, multi‑vector indexes, domain‑specific embeddings).
