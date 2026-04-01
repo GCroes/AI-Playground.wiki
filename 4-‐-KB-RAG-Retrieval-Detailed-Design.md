@@ -1,4 +1,4 @@
-## Hybrid search, evidence packs, and ranking
+# Hybrid search, evidence packs, and ranking
 
 Below is a **top‑down retrieval design** in one Markdown block, ready to paste into your doc (as the “Retrieval Pipeline” detailed section after Ingestion and before API).
 
