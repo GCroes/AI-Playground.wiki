@@ -79,7 +79,7 @@ flowchart TD
 
     MCP[MCP Server<br/>&#40Thin Adapter&#41]
 
-    subgraph Access
+    subgraph
         VS[VS / VS Code]
         Local[Local Folder / Context]
     end
