@@ -12,9 +12,7 @@ The KB RAG exists to:
 - reduce rediscovery work across a large, complex codebase  
 - provide consistent grounding for developers, POs, and AI agents  
 - make ABS understandable without relying on tribal knowledge  
-- serve as the authoritative source of truth for system behavior  
-
-It is the **first real knowledge capability** the enterprise will have.
+- serve as the authoritative source of truth for system behavior 
 
 ---
 
