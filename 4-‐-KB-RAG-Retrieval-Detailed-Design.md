@@ -4,7 +4,7 @@ Below is a **top‑down retrieval design** in one Markdown block, ready to paste
 
 ---
 
-## From query to evidence pack
+# From query to evidence pack
 
 ```mermaid
 flowchart LR
@@ -23,9 +23,9 @@ The retrieval pipeline turns a user query (from MCP, Hermes, or a UI) into a **r
 
 ---
 
-## 1. End‑to‑end retrieval overview
+# 1. End‑to‑end retrieval overview
 
-### 1.1 Retrieval activity diagram
+## 1.1 Retrieval activity diagram
 
 ```mermaid
 flowchart TD
@@ -46,7 +46,7 @@ flowchart TD
 
 ---
 
-### 1.2 Retrieval sequence diagram
+## 1.2 Retrieval sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -69,18 +69,18 @@ sequenceDiagram
 
 ---
 
-## 2. Query parsing & normalization
+# 2. Query parsing & normalization
 
 The retrieval pipeline starts by normalizing the incoming request.
 
-### 2.1 Inputs
+## 2.1 Inputs
 
 - `query: string`  
 - `filters: object (optional)`  
 - `top_k: number (optional)`  
 - `include_raw: boolean (optional)`  
 
-### 2.2 Activity diagram
+## 2.2 Activity diagram
 
 ```mermaid
 flowchart TD
@@ -92,7 +92,7 @@ flowchart TD
     F --> G[Proceed to Keyword & Semantic Retrieval]
 ```
 
-### 2.3 Retrieval context structure
+## 2.3 Retrieval context structure
 
 ```json
 {
@@ -108,7 +108,7 @@ flowchart TD
 
 ---
 
-## 3. Keyword retrieval
+# 3. Keyword retrieval
 
 Keyword retrieval is optimized for:
 
@@ -117,7 +117,7 @@ Keyword retrieval is optimized for:
 - acronyms  
 - domain‑specific terms  
 
-### 3.1 Keyword retrieval activity diagram
+## 3.1 Keyword retrieval activity diagram
 
 ```mermaid
 flowchart TD
@@ -129,7 +129,7 @@ flowchart TD
     F --> G[Return Keyword Candidates]
 ```
 
-### 3.2 Keyword retrieval sequence diagram
+## 3.2 Keyword retrieval sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -140,7 +140,7 @@ sequenceDiagram
     KWIdx-->>KBRAG: keywordResults[]
 ```
 
-### 3.3 Keyword result structure
+## 3.3 Keyword result structure
 
 ```json
 {
@@ -156,11 +156,11 @@ sequenceDiagram
 
 ---
 
-## 4. Semantic retrieval
+# 4. Semantic retrieval
 
 Semantic retrieval finds conceptually related chunks using embeddings.
 
-### 4.1 Semantic retrieval activity diagram
+## 4.1 Semantic retrieval activity diagram
 
 ```mermaid
 flowchart TD
@@ -172,7 +172,7 @@ flowchart TD
     F --> G[Return Semantic Candidates]
 ```
 
-### 4.2 Semantic retrieval sequence diagram
+## 4.2 Semantic retrieval sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -186,7 +186,7 @@ sequenceDiagram
     VecIdx-->>KBRAG: semanticResults[]
 ```
 
-### 4.3 Semantic result structure
+## 4.3 Semantic result structure
 
 ```json
 {
@@ -202,11 +202,11 @@ sequenceDiagram
 
 ---
 
-## 5. Merging, filtering, and reranking
+# 5. Merging, filtering, and reranking
 
 Keyword and semantic candidates are merged into a single ranked list.
 
-### 5.1 Merge & filter activity diagram
+## 5.1 Merge & filter activity diagram
 
 ```mermaid
 flowchart TD
@@ -220,7 +220,7 @@ flowchart TD
     H --> I[Return Ranked Candidates]
 ```
 
-### 5.2 Merge & rerank sequence diagram
+## 5.2 Merge & rerank sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -232,7 +232,7 @@ sequenceDiagram
     KBRAG->>KBRAG: sortAndTrim(top_k)
 ```
 
-### 5.3 Score merging logic
+## 5.3 Score merging logic
 
 For each `chunk_id`, we may have:
 
@@ -277,11 +277,11 @@ Where:
 
 ---
 
-## 6. Aggregation & evidence pack construction
+# 6. Aggregation & evidence pack construction
 
 The final step is to turn ranked chunks into a coherent **evidence pack**.
 
-### 6.1 Aggregation activity diagram
+## 6.1 Aggregation activity diagram
 
 ```mermaid
 flowchart TD
@@ -294,7 +294,7 @@ flowchart TD
     G --> H[Return Response]
 ```
 
-### 6.2 Aggregation sequence diagram
+## 6.2 Aggregation sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -307,7 +307,7 @@ sequenceDiagram
     KBRAG-->>Client: evidencePack
 ```
 
-### 6.3 Chunk retrieval
+## 6.3 Chunk retrieval
 
 The KB RAG retrieves:
 
@@ -316,7 +316,7 @@ The KB RAG retrieves:
 
 from its internal chunk store (often co‑located with the vector index or a separate store).
 
-### 6.4 Evidence pack format
+## 6.4 Evidence pack format
 
 ```json
 {
@@ -351,7 +351,7 @@ from its internal chunk store (often co‑located with the vector index or a sep
 }
 ```
 
-### 6.5 Deduplication & merging rules
+## 6.5 Deduplication & merging rules
 
 - **Deduplicate** chunks with identical `content` and `metadata`.  
 - **Merge** adjacent chunks from the same document when:
@@ -361,9 +361,9 @@ from its internal chunk store (often co‑located with the vector index or a sep
 
 ---
 
-## 7. Error handling & timeouts
+# 7. Error handling & timeouts
 
-### 7.1 Partial failures
+## 7.1 Partial failures
 
 If one retrieval path fails:
 
@@ -380,7 +380,7 @@ The response includes a `warnings` field:
 }
 ```
 
-### 7.2 Timeouts
+## 7.2 Timeouts
 
 - Each external call (keyword index, vector index, embedding) has a timeout.  
 - If a timeout occurs, the system:
@@ -390,7 +390,7 @@ The response includes a `warnings` field:
 
 ---
 
-## 8. Summary
+# 8. Summary
 
 The retrieval pipeline:
 
