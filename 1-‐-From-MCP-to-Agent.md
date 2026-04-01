@@ -79,11 +79,9 @@ flowchart TD
 
     MCP[MCP Server<br/>&#40Thin Adapter&#41]
 
-    subgraph
-        VS[VS / VS Code]
-        Local[Local Folder / Context]
-    end
-
+    VS[VS / VS Code]
+    Local[Local Folder / Content]
+    
     UI --> Hermes
     DevUI --> Hermes
 
@@ -95,7 +93,7 @@ flowchart TD
     KB --> MCP
     IncRAG --> Hermes
     
-    MCP --> VS
+    VS --> MCP
     MCP --> Local
 ```
 
