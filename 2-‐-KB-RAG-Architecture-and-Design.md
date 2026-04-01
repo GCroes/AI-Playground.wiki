@@ -38,7 +38,7 @@ flowchart TD
 
     EmbedIndex --> API[KB RAG API<br/>• /query • /ingest • /reindex]
 
-    API --> DevPO[Developers / Product Owners / Stakeholders]
+    API --> Users[Developers / Product Owners / Stakeholders]
     API --> MCP[MCP Server]
     API --> Agents[AI Systems / Agents (Hermes)]
 ```
