@@ -21,10 +21,13 @@ flowchart LR
 
 The retrieval pipeline turns a user query (from MCP, Hermes, or a UI) into a **ranked evidence pack** of relevant chunks with rich metadata. It uses hybrid search (keyword + semantic), metadata filtering, reranking, and aggregation.
 
+This document describes only the Retrieval and Augmentation (RA) portion of KB RAG. Generation (G) is intentionally delegated to consuming systems such as Hermes, MCP, or UI layers, ensuring that KB RAG remains deterministic, explainable, and model‑agnostic.
+
 ---
 
 # 1. End‑to‑end retrieval overview
 
+In the current implementation, both the vector index and keyword index are backed by SQL Server 2025+, using its VECTOR data type and full‑text/BM25‑style indexing. These correspond to the Semantic Vector Index and Keyword Index described in the main KB RAG Architecture document.
 ## 1.1 Retrieval activity diagram
 
 ```mermaid
@@ -44,7 +47,7 @@ flowchart TD
     L --> M[Return Response]
 ```
 
----
+MCP appears in the retrieval flow because it acts as a client of KB RAG for developer queries, but it does not perform any retrieval logic itself; all hybrid search and ranking occur inside KB RAG.
 
 ## 1.2 Retrieval sequence diagram
 
@@ -350,6 +353,7 @@ from its internal chunk store (often co‑located with the vector index or a sep
   }
 }
 ```
+The evidence pack is the final output of the retrieval pipeline; any natural‑language generation or reasoning based on this evidence is performed by the consuming system (e.g., Hermes or UI layers).
 
 ## 6.5 Deduplication & merging rules
 
@@ -402,3 +406,4 @@ The retrieval pipeline:
 
 It is **hybrid, metadata‑aware, and deterministic**, designed to be stable enough for enterprise troubleshooting and future Hermes workflows.
 ```
+---
