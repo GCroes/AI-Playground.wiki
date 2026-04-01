@@ -71,10 +71,10 @@ flowchart TD
     end
 
     subgraph Services[Backend AI Services]
-        KB[KB RAG Service<br/>(Hybrid Search)]
-        IncRAG[Incident RAG<br/>(Cases / Fingerprints)]
+        KB[KB RAG Service<br/>Hybrid Search]
+        IncRAG[Incident RAG<br/>Cases / Fingerprints]
         Jira[Jira]
-        GH[GitHub (CI / Tests)]
+        GH[GitHub<br/>CI / Tests]
     end
 
     subgraph MCP[MCP Server<br/>(Thin Adapter)]
