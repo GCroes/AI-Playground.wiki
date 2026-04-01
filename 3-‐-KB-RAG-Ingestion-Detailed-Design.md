@@ -1,4 +1,4 @@
-## From raw content to a metadata‑rich knowledge index
+# From raw content to a metadata‑rich knowledge index
 
 This document describes the **ingestion pipeline** of the KB RAG in detail, using a **top‑down design**:
 
@@ -9,9 +9,9 @@ MCP uses a **ContentSource abstraction**, so ingestion is agnostic to where cont
 
 ---
 
-## 1. End‑to‑end ingestion overview
+# 1. End‑to‑end ingestion overview
 
-### 1.1 Ingestion activity diagram
+## 1.1 Ingestion activity diagram
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ flowchart TD
 
 ---
 
-### 1.2 Ingestion sequence diagram
+## 1.2 Ingestion sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -66,11 +66,11 @@ sequenceDiagram
 
 ---
 
-## 2. Content discovery
+# 2. Content discovery
 
 Discovery determines **which files need ingestion or update**.
 
-### 2.1 ContentSource abstraction
+## 2.1 ContentSource abstraction
 
 MCP never reads “local files” directly. It uses a **ContentSource** interface:
 
@@ -102,7 +102,7 @@ Implementations can be:
 
 ---
 
-### 2.2 Discovery activity diagram
+## 2.2 Discovery activity diagram
 
 ```mermaid
 flowchart TD
@@ -123,7 +123,7 @@ flowchart TD
 
 ---
 
-### 2.3 Discovery sequence diagram
+## 2.3 Discovery sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -149,7 +149,7 @@ sequenceDiagram
 
 ---
 
-### 2.4 Discovery algorithm
+## 2.4 Discovery algorithm
 
 **Inputs:**
 
@@ -185,7 +185,7 @@ return ingestionQueue
 
 ---
 
-## 3. Normalize & parse
+# 3. Normalize & parse
 
 This stage converts raw content into a **structured internal document model**.
 
@@ -196,7 +196,7 @@ We distinguish:
 
 ---
 
-### 3.1 Normalize & parse activity diagram
+## 3.1 Normalize & parse activity diagram
 
 ```mermaid
 flowchart TD
@@ -215,7 +215,7 @@ flowchart TD
 
 ---
 
-### 3.2 Normalize & parse sequence diagram
+## 3.2 Normalize & parse sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -236,7 +236,7 @@ sequenceDiagram
 
 ---
 
-### 3.3 Documentation normalization
+## 3.3 Documentation normalization
 
 **Steps:**
 
@@ -275,7 +275,7 @@ sequenceDiagram
 
 ---
 
-### 3.4 MCP JSON normalization
+## 3.4 MCP JSON normalization
 
 **Input example:**
 
@@ -320,13 +320,13 @@ sequenceDiagram
 
 ---
 
-## 4. Chunking & metadata enrichment
+# 4. Chunking & metadata enrichment
 
 Chunking turns `DocumentModel` into **retrieval units**; metadata enrichment attaches rich context.
 
 ---
 
-### 4.1 Chunking activity diagram
+## 4.1 Chunking activity diagram
 
 ```mermaid
 flowchart TD
@@ -346,7 +346,7 @@ flowchart TD
 
 ---
 
-### 4.2 Chunking sequence diagram
+## 4.2 Chunking sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -361,7 +361,7 @@ sequenceDiagram
 
 ---
 
-### 4.3 Chunking rules
+## 4.3 Chunking rules
 
 - Target size: **300–500 tokens**.
 - Do **not** split:
@@ -389,7 +389,7 @@ sequenceDiagram
 
 ---
 
-### 4.4 Metadata enrichment activity diagram
+## 4.4 Metadata enrichment activity diagram
 
 ```mermaid
 flowchart TD
@@ -403,7 +403,7 @@ flowchart TD
 
 ---
 
-### 4.5 Metadata enrichment sequence diagram
+## 4.5 Metadata enrichment sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -419,7 +419,7 @@ sequenceDiagram
 
 ---
 
-### 4.6 Metadata enrichment logic
+## 4.6 Metadata enrichment logic
 
 For each chunk:
 
@@ -447,13 +447,13 @@ Resulting metadata example:
 
 ---
 
-## 5. Embedding & indexing
+# 5. Embedding & indexing
 
 This stage turns chunks into vectors and writes them to the indexes.
 
 ---
 
-### 5.1 Embedding activity diagram
+## 5.1 Embedding activity diagram
 
 ```mermaid
 flowchart TD
@@ -469,7 +469,7 @@ flowchart TD
 
 ---
 
-### 5.2 Embedding sequence diagram
+## 5.2 Embedding sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -482,7 +482,7 @@ sequenceDiagram
 
 ---
 
-### 5.3 Embedding input
+## 5.3 Embedding input
 
 For each chunk:
 
@@ -494,7 +494,7 @@ The embedding model returns a vector (e.g. 768‑dimensional).
 
 ---
 
-### 5.4 Indexing activity diagram
+## 5.4 Indexing activity diagram
 
 ```mermaid
 flowchart TD
@@ -506,7 +506,7 @@ flowchart TD
 
 ---
 
-### 5.5 Indexing sequence diagram
+## 5.5 Indexing sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -525,7 +525,7 @@ sequenceDiagram
 
 ---
 
-### 5.6 Stored records
+## 5.6 Stored records
 
 **Vector index record:**
 
@@ -561,7 +561,7 @@ sequenceDiagram
 
 ---
 
-## 6. Summary
+# 6. Summary
 
 This ingestion design:
 
