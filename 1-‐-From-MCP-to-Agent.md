@@ -77,7 +77,7 @@ flowchart TD
         GH[GitHub<br/>CI / Tests]
     end
 
-    subgraph MCP[MCP Server<br/>(Thin Adapter)]
+    subgraph MCP[MCP Server<br/>Thin Adapter]
         VS[VS / VS Code]
         Local[Local Folder / Context]
     end
