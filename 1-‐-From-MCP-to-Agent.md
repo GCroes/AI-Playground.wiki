@@ -77,7 +77,7 @@ flowchart TD
         GH[GitHub<br/>&#40CI / Tests&#41]
     end
 
-    MCP[MCP Server<br/>&#40Thin Adapter&#41]
+    MCP[MCP Server<br/>&#40Adapter&#41]
 
     subgraph Access[MCP Server<br/>&#40Thin Adapter&#41]
         VS[VS / VS Code]
