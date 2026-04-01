@@ -86,15 +86,14 @@ flowchart TD
     DevUI --> Hermes
 
     Hermes --> KB
-    Hermes --> IncRAG
+    Hermes <--> IncRAG
     Hermes --> Jira
     Hermes --> GH
 
-    IncRAG --> Hermes
     KB <--> MCP
     
     MCP --> Local
-    MCP --> VS
+    VS --> MCP
 ```
 
 ---
