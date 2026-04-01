@@ -90,7 +90,7 @@ flowchart TD
     Hermes --> Jira
     Hermes --> GH
 
-    KB --> MCP
+    MCP --> KB
     IncRAG --> Hermes
     
     VS --> MCP
