@@ -40,7 +40,7 @@ flowchart TD
 
     API --> Users[Developers / Product Owners / Stakeholders]
     API --> MCP[MCP Server]
-    API --> Agents[AI Systems / Agents (Hermes)]
+    API --> Agents[AI Systems / Agents]
 ```
 
 The KB RAG is intentionally simple, stable, and service‑oriented — a clean boundary between knowledge ingestion and knowledge retrieval.
