@@ -44,7 +44,7 @@ flowchart LR
 
     API --> Hybrid[Hybrid Retrieval Engine]
     Hybrid --> Semantic[Semantic Vector Index]
-    Hybrid --> Keyword[Keyword Index &#40Full‑Text Search&#41]
+    Hybrid --> Keyword[Keyword Index \n&#40Full‑Text Search&#41]
     Hybrid --> Metadata[Metadata Filters]
 
     Semantic --> Hybrid
