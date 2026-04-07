@@ -171,8 +171,6 @@ Returns API version, index version, and embedding model version.
 
 Hermes Agent consumes an **evidence pack**, which is a structured representation of the retrieval results.
 
-The evidence pack is the final output of the KB RAG retrieval pipeline. Any natural‑language generation, reasoning, or summarization based on this evidence is performed by the consuming system (e.g., Hermes, MCP, or UI layers), not by KB RAG.
-
 ### Evidence Pack Schema Diagram
 
 ```mermaid
@@ -224,6 +222,7 @@ Hermes Agent uses this pack to:
 - Decide whether code retrieval is needed  
 - Provide structured context to the LLM  
 
+The evidence pack is the final output of the KB RAG retrieval pipeline. Any natural‑language generation, reasoning, or summarization based on this evidence is performed by the consuming system (e.g., Hermes, MCP, or UI layers), not by KB RAG.
 ---
 
 # 8. Error Model
