@@ -390,24 +390,35 @@ The stack is optimized for:
 
 ## 10.1. Databases & storage technologies
 
-### SQL Server 2025+ (primary vector store)
+### SQL Server 2022 (Current Implementation)
 
-SQL Server provides:
+KB RAG currently uses SQL Server 2022 as the primary storage engine for:
 
-- `VECTOR` data type  
-- vector indexes  
-- cosine similarity search  
-- JSON metadata storage  
-- integration with `Microsoft.Extensions.VectorData`  
+- chunk storage
+- metadata storage
+- embedding vectors (stored as VARBINARY)
+- hybrid retrieval
+- index versioning
+- evidence pack generation
 
-Used for:
+Because SQL Server 2022 does not include native VECTOR support, embeddings are stored using:
 
-- chunk storage  
-- metadata storage  
-- embeddings storage  
-- hybrid retrieval  
-- index versioning  
-- evidence pack generation  
+- custom vector tables
+- cosine similarity implemented via external libraries or SQL CLR
+- full‑text indexing for keyword/BM25‑style search
+
+This provides full functionality today while keeping the architecture stable.
+
+### Planned Upgrade Path: SQL Server 2025+
+
+The architecture is designed to migrate seamlessly to SQL Server 2025+, which introduces:
+
+- native VECTOR data type
+- built‑in vector indexes
+- optimized cosine similarity search
+- tighter integration with Microsoft.Extensions.VectorData
+
+No API or ingestion changes will be required, only the storage layer will evolve.
 
 ---
 
@@ -428,7 +439,7 @@ KB RAG uses **local embedding models** to avoid cloud dependencies.
 
 - All recommended models run efficiently on **CPU**  
 - GPU is optional for high‑volume ingestion or larger models  
-- Future cloud migration (Azure/AWS) requires no architectural changes—only the embedding provider changes
+- Migration to SQL Server 2025+ does not require model changes
 
 ---
 
