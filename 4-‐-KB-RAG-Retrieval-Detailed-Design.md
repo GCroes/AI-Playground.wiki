@@ -27,7 +27,22 @@ This document describes only the Retrieval and Augmentation (RA) portion of KB R
 
 # 1. End‑to‑end retrieval overview
 
-In the current implementation, both the vector index and keyword index are backed by SQL Server 2025+, using its VECTOR data type and full‑text/BM25‑style indexing. These correspond to the Semantic Vector Index and Keyword Index described in the main KB RAG Architecture document.
+The retrieval pipeline transforms a user query (from MCP, Hermes, or a UI) into a ranked evidence pack using hybrid search across semantic vectors, keyword indexes, and metadata filters.
+
+KB RAG currently uses SQL Server 2022 as the storage engine for both the vector index and keyword index. Because SQL Server 2022 does not include native VECTOR support, embeddings are stored using:
+
+- custom vector tables (e.g., VARBINARY(MAX))
+- cosine similarity implemented via external libraries or SQL CLR
+- SQL Server full‑text indexing for keyword/BM25‑style search
+
+The retrieval design is fully forward‑compatible with SQL Server 2025+, which will introduce:
+
+- native VECTOR data type
+- built‑in vector indexes
+- optimized similarity search
+
+No retrieval logic will need to change when upgrading, only the underlying storage implementation.
+
 ## 1.1 Retrieval activity diagram
 
 ```mermaid
