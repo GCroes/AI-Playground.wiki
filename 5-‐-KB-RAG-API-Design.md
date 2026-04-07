@@ -28,7 +28,15 @@ This API design covers only the Retrieval and Augmentation (RA) capabilities of 
 
 # 2. API Architecture Diagram
 
-This diagram shows the full request/response flow from client → KB RAG → index → response.
+This diagram shows the full request/response flow from client → KB RAG → index → response. KB RAG currently uses SQL Server 2022 as the storage engine for both the semantic vector index and keyword index. Because SQL Server 2022 does not include native VECTOR support, embeddings are stored using custom vector tables (e.g., VARBINARY(MAX)) and cosine similarity is implemented via external libraries or SQL CLR. Keyword search uses SQL Server full‑text indexing.
+
+The API design is fully forward‑compatible with SQL Server 2025+, which will introduce:
+
+- native VECTOR data type
+- built‑in vector indexes
+- optimized similarity search
+
+No API changes will be required when upgrading — only the underlying storage implementation will evolve.
 
 ```mermaid
 flowchart LR
@@ -36,7 +44,7 @@ flowchart LR
 
     API --> Hybrid[Hybrid Retrieval Engine]
     Hybrid --> Semantic[Semantic Vector Index]
-    Hybrid --> Keyword[Keyword Index]
+    Hybrid --> Keyword[Keyword Index &#40Full‑Text Search&#41]
     Hybrid --> Metadata[Metadata Filters]
 
     Semantic --> Hybrid
@@ -223,6 +231,7 @@ Hermes Agent uses this pack to:
 - Provide structured context to the LLM  
 
 The evidence pack is the final output of the KB RAG retrieval pipeline. Any natural‑language generation, reasoning, or summarization based on this evidence is performed by the consuming system (e.g., Hermes, MCP, or UI layers), not by KB RAG.
+
 ---
 
 # 8. Error Model
