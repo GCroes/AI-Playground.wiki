@@ -450,7 +450,19 @@ Resulting metadata example:
 
 ## 5. Embedding & indexing
 
-This stage turns chunks into vectors and writes them to the indexes.
+This stage turns chunks into vectors and writes them to the indexes. KB RAG currently uses SQL Server 2022 as the storage engine for both vector and keyword indexes. Because SQL Server 2022 does not include native VECTOR support, embeddings are stored using:
+
+- custom vector tables (e.g., VARBINARY(MAX))
+- cosine similarity implemented via external libraries or SQL CLR
+- SQL Server full‑text indexing for keyword/BM25‑style search
+
+The ingestion design is forward‑compatible with SQL Server 2025+, which will introduce:
+
+- native VECTOR data type
+- built‑in vector indexes
+- optimized similarity search
+
+No ingestion logic will need to change when upgrading — only the storage layer.
 
 ---
 
